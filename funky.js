@@ -197,7 +197,7 @@ function toggleMusic() {
 function updateMusicIcon() {
     const icon = document.getElementById('volumeIcon');
     if (!icon) return;
-    const c = '#B80C55';
+    const c = '#E2336F';
     icon.innerHTML = isPlaying
         ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="${c}"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`
         : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="${c}"/><line x1="16" y1="9" x2="22" y2="15" stroke="${c}" stroke-width="2" stroke-linecap="round"/><line x1="22" y1="9" x2="16" y2="15" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`;
