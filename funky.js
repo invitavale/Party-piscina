@@ -68,6 +68,7 @@ function setupData() {
     document.getElementById('lugarNombre').textContent = CONFIG.lugarNombre;
     document.getElementById('lugarZona').textContent = CONFIG.lugarZona;
     const b = CONFIG.banco;
+    if (!document.getElementById('bBanco')) return;   // sin sección de regalo
     document.getElementById('bBanco').textContent = b.banco;
     document.getElementById('bTipo').textContent = b.tipo;
     document.getElementById('bCuenta').textContent = b.cuenta;
