@@ -5,7 +5,7 @@
 // ---------- DATOS QUE SE EDITAN POR CLIENTE ----------
 const CONFIG = {
     fechaEvento: '2027-01-23T15:00:00',          // fecha y hora de la fiesta (cuenta regresiva)
-    fechaFin:    '2027-01-23T20:30:00',          // para "Agendar" en el calendario
+    fechaFin:    '2027-01-24T00:00:00',          // para "Agendar" en el calendario
     titulo:      'Cumpleaños de Marali Alexandra · Funky Pool Party',
     hashtag:     '#MaraliPoolParty',
     lugarNombre: 'Calle Ámbar #15',
@@ -398,7 +398,7 @@ function showToast(msg) {
 }
 
 
-// ---------- Sección azul playero: burbujas, pelota y tarjetas ----------
+// ---------- Sección azul piscina: burbujas, pelota y tarjetas ----------
 function setupPlaya() {
     document.querySelectorAll('.burbujas').forEach(cont => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
