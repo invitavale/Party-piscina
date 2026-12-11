@@ -1,23 +1,23 @@
 /* =========================================================
-   XV FUNKY BEACH PARTY — lógica de la invitación (invitavale.com)
+   CUMPLEAÑOS · FUNKY POOL PARTY — lógica de la invitación (invitavale.com)
    ========================================================= */
 
 // ---------- DATOS QUE SE EDITAN POR CLIENTE ----------
 const CONFIG = {
-    fechaEvento: '2027-02-13T15:30:00',          // fecha y hora de la fiesta (cuenta regresiva)
-    fechaFin:    '2027-02-13T21:30:00',          // para "Agendar" en el calendario
-    titulo:      'XV Años de Lia Valentina · Funky Beach Party',
-    hashtag:     '#LiaBeachParty',
+    fechaEvento: '2027-01-23T15:00:00',          // fecha y hora de la fiesta (cuenta regresiva)
+    fechaFin:    '2027-01-23T20:30:00',          // para "Agendar" en el calendario
+    titulo:      'Cumpleaños de Marali Alexandra · Funky Pool Party',
+    hashtag:     '#MaraliPoolParty',
     lugarNombre: 'Villa [Nombre]',               // ← nombre de la villa
     lugarZona:   'Punta Cana',
     mapa:        'https://www.google.com/maps/search/?api=1&query=Punta%20Cana',               // ← link de la villa
     whatsapp:    '1809XXXXXXX',                  // ← número para confirmar (solo dígitos, con 1 delante)
     pases:       2,                              // personas por invitación si el enlace no trae ?p=
-    banco: {                                     // ← datos de la cuenta de ahorros de Lia
+    banco: {                                     // ← datos de la cuenta de ahorros de Marali
         banco:   '[Banco]',
         tipo:    'Cuenta de ahorros',
         cuenta:  '[0000000000]',
-        titular: 'Lia Valentina [Apellido]'
+        titular: 'Marali Alexandra De La Rosa Yrrizarry'
     }
 };
 
@@ -284,6 +284,11 @@ function setupScrollReveal() {
     const tl = document.getElementById('timeline');
     const arco = document.getElementById('lugarImg');
     const barra = document.getElementById('scrollBar');
+    const hero = document.querySelector('.hero');
+    // adornos que flotan a distinta velocidad al deslizar (parallax)
+    const vel = { '.f-disco.l': .12, '.f-disco.r': -.1, '.p-salva': .14, '.p-surf': -.12, '.g-monstera': .1, '.g-hibisco': -.14, '.foot-coco': .08, '.foot-surf': -.08, '.g-estrella': -.06 };
+    const flotantes = [];
+    Object.entries(vel).forEach(([sel, v]) => document.querySelectorAll(sel).forEach(el => { el.dataset.vel = v; flotantes.push(el); }));
 
     document.querySelectorAll('main > section, main > footer').forEach(sec => {
         sec.querySelectorAll('.reveal').forEach((el, i) => el.style.setProperty('--reveal-delay', `${Math.min(i, 6) * 0.1}s`));
@@ -310,6 +315,19 @@ function setupScrollReveal() {
         const total = document.documentElement.scrollHeight - vh;
         if (barra) barra.style.transform = `scaleX(${total > 0 ? Math.min(1, y / total).toFixed(4) : 0})`;
         if (reduce) return;
+        if (hero) {
+            const hp = Math.min(1, Math.max(0, y / (hero.offsetHeight || vh)));
+            hero.style.setProperty('--hp', hp.toFixed(3));
+            hero.style.setProperty('--hp-osc', (hp * 0.55).toFixed(3));
+        }
+        flotantes.forEach(el => {
+            const r = el.getBoundingClientRect();
+            if (r.bottom < -200 || r.top > vh + 200) return;
+            const c = r.top - (parseFloat(el.dataset.dy) || 0) + r.height / 2 - vh / 2;
+            const dy = -c * parseFloat(el.dataset.vel);
+            el.dataset.dy = dy.toFixed(1);
+            el.style.translate = `0 ${dy.toFixed(1)}px`;
+        });
         if (tl) {
             const r = tl.getBoundingClientRect();
             const p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / r.height));
@@ -346,7 +364,7 @@ function calendarUrl() {
 }
 function whatsappUrl() {
     const num = String(CONFIG.whatsapp).replace(/\D/g, '');
-    let msg = '¡Hola! Confirmo mi asistencia a la Funky Beach Party de Lia Valentina 🪩🌴';
+    let msg = '¡Hola! Confirmo mi asistencia a la Funky Pool Party de Marali Alexandra 🪩🎈';
     if (guest.name) msg += `\nInvitado: ${guest.name}`;
     msg += `\nPersonas: ${guest.seats}`;
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg);
