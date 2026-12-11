@@ -8,9 +8,9 @@ const CONFIG = {
     fechaFin:    '2027-01-23T20:30:00',          // para "Agendar" en el calendario
     titulo:      'Cumpleaños de Marali Alexandra · Funky Pool Party',
     hashtag:     '#MaraliPoolParty',
-    lugarNombre: 'Villa [Nombre]',               // ← nombre de la villa
-    lugarZona:   'Punta Cana',
-    mapa:        'https://www.google.com/maps/search/?api=1&query=Punta%20Cana',               // ← link de la villa
+    lugarNombre: 'Calle Ámbar #15',
+    lugarZona:   'Las Piedras',
+    mapa:        'https://maps.google.com/maps?q=18.4366357%2C-68.9635505&z=17&hl=es',
     whatsapp:    '1809XXXXXXX',                  // ← número para confirmar (solo dígitos, con 1 delante)
     pases:       2,                              // personas por invitación si el enlace no trae ?p=
     banco: {                                     // ← datos de la cuenta de ahorros de Marali
